@@ -1,0 +1,115 @@
+Project Name: smart-solar-panel-cleaner
+
+Generate a full-stack MERN application template with the following structure:
+
+Backend (Node.js + Express + MongoDB)
+
+Folder name: backend
+
+Subfolders:
+
+controllers/ → Handle login/signup, user management, and solar data fetching.
+
+middleware/ → Authentication (JWT), error handling.
+
+models/ → User model (username, email, password), SolarData model (temperature, humidity, current, solar irradiance, powerGeneration data).
+
+routes/ →
+
+authRoutes.js → login/signup APIs
+
+solarRoutes.js → APIs to fetch analytics data (temperature, humidity, current, solar irradiance, power generation).
+
+Config:
+
+db.js → MongoDB connection
+
+.env support for DB URI, JWT secret, port
+
+Frontend (React.js with Vite or CRA)
+
+Folder name: frontend
+
+Pages:
+
+LoginSignupPage.jsx → Single page with toggle between Login & Signup (username, email, password).
+
+Dashboard.jsx → Authenticated dashboard with analytics charts.
+
+Components:
+
+Navbar.jsx → Navigation bar (logout option).
+
+ChartCard.jsx → Reusable card for rendering charts.
+
+Libraries:
+
+axios for API calls
+
+react-router-dom for routing
+
+recharts (or chart.js) for charts
+
+tailwindcss for UI styling
+
+Dashboard Analytics (React Charts)
+
+Dashboard should display different graphs:
+
+Temperature vs Humidity (line chart)
+
+Current (area chart)
+
+Solar Irradiance (bar chart)
+
+Power Generation Prediction using features:
+
+TimeInt, QuarterHour, DailyYieldSameTimeYesterdayDiff,
+AverageDailyYieldSummary, DependentTemperature,
+TemperatureIrradiation, TemperatureTimeOfDay
+
+
+(show as a line/area chart of powerGeneration).
+
+Authentication Flow
+
+Login/Signup → stores JWT in localStorage.
+
+Protected route → /dashboard only accessible if logged in.
+
+Logout clears token and redirects to login page.
+
+Expected File Tree
+smart-solar-panel-cleaner/
+│── backend/
+│   ├── controllers/
+│   │   ├── authController.js
+│   │   ├── solarController.js
+│   ├── middleware/
+│   │   ├── authMiddleware.js
+│   │   ├── errorMiddleware.js
+│   ├── models/
+│   │   ├── User.js
+│   │   ├── SolarData.js
+│   ├── routes/
+│   │   ├── authRoutes.js
+│   │   ├── solarRoutes.js
+│   ├── config/db.js
+│   ├── server.js
+│   ├── .env
+│
+│── frontend/
+│   ├── src/
+│   │   ├── pages/
+│   │   │   ├── LoginSignupPage.jsx
+│   │   │   ├── Dashboard.jsx
+│   │   ├── components/
+│   │   │   ├── Navbar.jsx
+│   │   │   ├── ChartCard.jsx
+│   │   ├── App.jsx
+│   │   ├── main.jsx
+│   ├── package.json
+│   ├── tailwind.config.js
+│
+│── package.json (root)
+│── README.md
